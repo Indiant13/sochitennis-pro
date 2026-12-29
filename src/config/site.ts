@@ -10,8 +10,6 @@ export type Tournament = { title: string; date: string; result?: string; url?: s
 
 type SiteConfig = {
   url: string;
-  /** Теннисные кэмпы: короткие строки, например dates: "5 дней, с апреля по октябрь" */
-  camps: { dates: string | null; group: string | null; included: string | null; price: string | null };
   contacts: {
     /** Имя пользователя без @ */ telegram: string | null;
     /** Только цифры, например 79181234567 */ whatsapp: string | null;
@@ -35,7 +33,6 @@ type SiteConfig = {
 
 export const site: SiteConfig = {
   url: "https://sochitennis.pro",
-  camps: { dates: null, group: null, included: null, price: null },
   contacts: { telegram: "toxatennis", whatsapp: "79529774455", max: null, phone: "+79529774455" },
   court: { address: "г. Сочи, ул. Виноградная, 33А", mapUrl: "https://yandex.ru/maps/-/CXx0eR8C", photos: [{ src: "/img/kort-960.webp", alt: "Грунтовый корт «Юность» в Сочи среди кипарисов", width: 960, height: 1280 }] },
   prices: { individual: 4000, split: 5000, durationMin: 60, courtIncluded: true },

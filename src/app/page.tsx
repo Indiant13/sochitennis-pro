@@ -29,8 +29,7 @@ const steps = [
 ];
 
 export default function Home() {
-  const { camps, court, reviews, tournaments, trainingPhotos } = site;
-  const campRows: [string, string | null][] = [["Даты и длительность", camps.dates], ["Размер группы", camps.group], ["Что входит", camps.included], ["Стоимость", camps.price]];
+  const { court, reviews, tournaments, trainingPhotos } = site;
   return (
     <>
       <JsonLd data={businessLd()} /><JsonLd data={faqLd(homeFaq)} />
@@ -100,15 +99,6 @@ export default function Home() {
         <div>
           <h2 className="h-big">Организация теннисных кэмпов</h2>
           <p className="mt-6 max-w-[48ch] text-lg">Приезжайте в&nbsp;Сочи компанией, клубом или семьёй. Соберём тренировки, корт и&nbsp;расписание в&nbsp;одну поездку: несколько дней тенниса на&nbsp;грунте, у&nbsp;моря.</p>
-          {(isDraft || campRows.some(([, v]) => v)) && (
-            <dl className="mt-8 border-t border-shade/15">
-              {campRows.filter(([, v]) => v || isDraft).map(([t, v]) => (
-                <div key={t} className="grid gap-1 border-b border-shade/15 py-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
-                  <dt className="text-shade/70">{t}</dt><dd className="font-medium">{v ?? <Gap>заполнить</Gap>}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
           <ContactButtons place="camps" message="Здравствуйте! Хочу узнать про теннисный кэмп в Сочи." tone="light" className="mt-8 max-w-[440px]" />
         </div>
       </section>
